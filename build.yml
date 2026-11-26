@@ -1,0 +1,34 @@
+name: Build SiriPatched
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Outils (ldid, dpkg, make)
+        run: brew install ldid dpkg make
+
+      - name: Installer Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: SDK iPhoneOS 10.3
+        run: |
+          git clone --depth 1 https://github.com/theos/sdks.git /tmp/sdks
+          ls /tmp/sdks
+          cp -R /tmp/sdks/iPhoneOS10.3.sdk "$HOME/theos/sdks/"
+
+      - name: Compiler (armv7, SDK 10.3)
+        run: gmake package FINALPACKAGE=1
+
+      - name: Envoyer le .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: SiriPatched-deb
+          path: packages/*.deb

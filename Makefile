@@ -11,5 +11,6 @@ AppLibrary_FILES = Tweak.xm
 AppLibrary_FRAMEWORKS = UIKit QuartzCore CoreGraphics
 AppLibrary_USE_MODULES = 0
 AppLibrary_CFLAGS = -fobjc-arc -fno-modules -Wno-error -Wno-deprecated-declarations
+AppLibrary_LDFLAGS = -Wl,-undefined,dynamic_lookup
 
 include $(THEOS_MAKE_PATH)/tweak.mk

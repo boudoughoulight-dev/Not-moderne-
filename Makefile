@@ -8,8 +8,8 @@ include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = AppLibrary
 AppLibrary_FILES = Tweak.xm
-AppLibrary_FRAMEWORKS = UIKit
+AppLibrary_FRAMEWORKS = UIKit QuartzCore CoreGraphics
 AppLibrary_USE_MODULES = 0
-AppLibrary_CFLAGS = -fno-modules -Wno-error -Wno-deprecated-declarations -Wno-deprecated-module-dot-map
+AppLibrary_CFLAGS = -fobjc-arc -fno-modules -Wno-error -Wno-deprecated-declarations -Wno-deprecated-module-dot-map
 
 include $(THEOS_MAKE_PATH)/tweak.mk

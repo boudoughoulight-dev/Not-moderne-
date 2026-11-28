@@ -24,6 +24,10 @@ jobs:
           mkdir -p $HOME/theos/sdks
           cp -R /tmp/sdks/iPhoneOS10.3.sdk $HOME/theos/sdks/
 
+      - name: Corriger le SDK
+        run: |
+          find $HOME/theos/sdks/iPhoneOS10.3.sdk -name module.map -exec sh -c 'mv "$1" "$(dirname "$1")/module.modulemap"' _ {} \;
+
       - name: Compiler (armv7 uniquement)
         run: gmake package FINALPACKAGE=1 ARCHS=armv7
 

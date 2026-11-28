@@ -1,4 +1,4 @@
-name: name: Build AppLibrary
+name: Build AppLibrary
 
 on:
   push:
@@ -12,6 +12,13 @@ jobs:
 
       - name: Installer Theos
         uses: Randomblock1/theos-action@v1
+
+      - name: Installer le SDK iPhoneOS 10.3
+        run: |
+          git clone --depth=1 https://github.com/theos/sdks.git /tmp/sdks
+          mkdir -p $THEOS/sdks
+          cp -R /tmp/sdks/iPhoneOS10.3.sdk $THEOS/sdks/
+          ls $THEOS/sdks
 
       - name: Compiler (armv7 uniquement)
         run: make package FINALPACKAGE=1 ARCHS=armv7

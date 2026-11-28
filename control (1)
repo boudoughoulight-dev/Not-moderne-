@@ -1,0 +1,9 @@
+Package: com.applibrary.ios
+Name: AppLibrary
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Bibliotheque d'apps façon iPadOS (bouton dans le Dock, categories)
+Maintainer: AppLibrary
+Author: AppLibrary
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 8.0)

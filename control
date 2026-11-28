@@ -1,9 +1,0 @@
-Package: com.example.siripatched
-Name: SiriPatched
-Depends: mobilesubstrate, preferenceloader
-Version: 0.1.0
-Architecture: iphoneos-arm
-Description: Assistant style Siri pour iPad 2 (iOS 9)
-Maintainer: toi
-Author: toi
-Section: Tweaks
